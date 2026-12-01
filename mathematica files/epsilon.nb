@@ -1,0 +1,272 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      9573,        263]
+NotebookOptionsPosition[      9205,        245]
+NotebookOutlinePosition[      9559,        261]
+CellTagsIndexPosition[      9516,        258]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Initialize", " ", "variables", " ", "and", " ", "set", " ", "the", " ", 
+    "top", " ", "bound", " ", "for", " ", "the", " ", "expansion"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"top", "=", "7"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"termsList", "=", 
+     RowBox[{"{", 
+      RowBox[{
+      "x0", ",", "x1", ",", "x2", ",", "x3", ",", "x4", ",", "x5", ",", "x6", 
+       ",", "x7", ",", " ", "x8", ",", " ", "x9"}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"coeffList", " ", "=", " ", 
+     RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"list1", "=", 
+     RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"list2", "=", 
+     RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Create", " ", "x", " ", "and", " ", "collect", " ", "terms"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"x", "=", 
+     RowBox[{"x0", "+", 
+      RowBox[{"E", "*", "x1"}], "+", 
+      RowBox[{
+       RowBox[{"E", "^", "2"}], "*", "x2"}], "+", 
+      RowBox[{
+       RowBox[{"E", "^", "3"}], "*", "x3"}], "+", 
+      RowBox[{
+       RowBox[{"E", "^", "4"}], "*", "x4"}], "+", 
+      RowBox[{
+       RowBox[{"E", "^", "5"}], "*", "x5"}], "+", 
+      RowBox[{
+       RowBox[{"E", "^", "6"}], "*", "x6"}]}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"terms", "=", 
+     RowBox[{"Collect", "[", 
+      RowBox[{
+       RowBox[{"1", "+", "E", "-", 
+        RowBox[{"x", "^", "2"}]}], ",", "E"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "This", " ", "prints", " ", "all", " ", "the", " ", "coefficients", " ", 
+     "from", " ", 
+     RowBox[{"e", "^", "imin"}], " ", "to", " ", 
+     RowBox[{"e", "^", "imax"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Do", "[", 
+    RowBox[{
+     RowBox[{"AppendTo", "[", 
+      RowBox[{"coeffList", ",", 
+       RowBox[{"Coefficient", "[", 
+        RowBox[{"terms", ",", "E", ",", "i"}], "]"}]}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "0", ",", "top"}], "}"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Initialize", " ", "list1", " ", "and", " ", "list2", " ", "rules"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"AppendTo", "[", 
+     RowBox[{"list1", ",", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"coeffList", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], "\[Equal]", "0"}], ",", "x0"}], 
+        "]"}], "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "1"}], "]"}], "]"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"AppendTo", "[", 
+     RowBox[{"list2", ",", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"coeffList", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], "\[Equal]", "0"}], ",", "x0"}], 
+        "]"}], "[", 
+       RowBox[{"[", 
+        RowBox[{"2", ",", "1"}], "]"}], "]"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Append", " ", "all", " ", "further", " ", "rules", " ", "to", " ", 
+     "list1", " ", "and", " ", "list2"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Do", "[", 
+    RowBox[{
+     RowBox[{"AppendTo", "[", 
+      RowBox[{"list1", ",", 
+       RowBox[{
+        RowBox[{"Solve", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"coeffList", "[", 
+             RowBox[{"[", "i", "]"}], "]"}], "\[Equal]", "0"}], "/.", 
+           "list1"}], ",", 
+          RowBox[{"termsList", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], "]"}], "[", 
+        RowBox[{"[", 
+         RowBox[{"1", ",", "1"}], "]"}], "]"}]}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "2", ",", "top"}], "}"}]}], "]"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"Do", "[", 
+    RowBox[{
+     RowBox[{"AppendTo", "[", 
+      RowBox[{"list2", ",", 
+       RowBox[{
+        RowBox[{"Solve", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"coeffList", "[", 
+             RowBox[{"[", "i", "]"}], "]"}], "\[Equal]", "0"}], "/.", 
+           "list2"}], ",", 
+          RowBox[{"termsList", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], "]"}], "[", 
+        RowBox[{"[", 
+         RowBox[{"1", ",", "1"}], "]"}], "]"}]}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "2", ",", "top"}], "}"}]}], "]"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"AppendTo", "[", 
+      RowBox[{"list1", ",", 
+       RowBox[{"E", "\[Rule]", "0.0001"}]}], "]"}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"AppendTo", "[", 
+      RowBox[{"list2", ",", 
+       RowBox[{"E", "\[Rule]", "0.0001"}]}], "]"}], ";"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Print", " ", "up", " ", "x", " ", "substituting", " ", "both", " ", 
+     "list1", " ", "and", " ", "list2"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"x", "/.", "list1"}], "\[IndentingNewLine]", 
+   RowBox[{"x", "/.", "list2"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.663285696856744*^9, 3.663285842869787*^9}, {
+  3.663285891920326*^9, 3.6632860559769707`*^9}, {3.663286106859354*^9, 
+  3.6632861095121727`*^9}, {3.663286143115683*^9, 3.663286550646241*^9}, {
+  3.663286617847406*^9, 3.66328664426637*^9}, {3.663286683682679*^9, 
+  3.66328688019059*^9}, {3.6632869200534887`*^9, 3.66328701975653*^9}, {
+  3.663287051883473*^9, 3.663287506265749*^9}, {3.663287704785819*^9, 
+  3.663287725219151*^9}, {3.663287943393331*^9, 3.663287970464057*^9}, {
+  3.6632880037165127`*^9, 3.6632880794142714`*^9}, {3.663288165406204*^9, 
+  3.663288208039455*^9}, {3.663288267494565*^9, 3.663288299510727*^9}, {
+  3.663288440911811*^9, 3.663288573455543*^9}, {3.663288622176449*^9, 
+  3.663288834016449*^9}, {3.663289174740156*^9, 3.663289310578467*^9}, {
+  3.663291287853218*^9, 3.663291290487999*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "1"}], "-", 
+  FractionBox["\[ExponentialE]", "2"], "+", 
+  FractionBox[
+   SuperscriptBox["\[ExponentialE]", "2"], "8"], "-", 
+  FractionBox[
+   SuperscriptBox["\[ExponentialE]", "3"], "16"], "+", 
+  FractionBox[
+   RowBox[{"5", " ", 
+    SuperscriptBox["\[ExponentialE]", "4"]}], "128"], "-", 
+  FractionBox[
+   RowBox[{"7", " ", 
+    SuperscriptBox["\[ExponentialE]", "5"]}], "256"], "+", 
+  FractionBox[
+   RowBox[{"21", " ", 
+    SuperscriptBox["\[ExponentialE]", "6"]}], "1024"]}]], "Output",
+ CellChangeTimes->{{3.6632869593902397`*^9, 3.663286984831875*^9}, 
+   3.663287022049193*^9, {3.663287117189311*^9, 3.663287189326715*^9}, {
+   3.66328725139115*^9, 3.6632873106612177`*^9}, {3.6632873631493*^9, 
+   3.663287490239484*^9}, {3.663287710914671*^9, 3.663287725658783*^9}, {
+   3.663287977942464*^9, 3.663288073890896*^9}, {3.663288154159155*^9, 
+   3.663288193746455*^9}, {3.663288279989036*^9, 3.663288300066999*^9}, {
+   3.6632884459053087`*^9, 3.663288562362934*^9}, 3.663288720012026*^9, 
+   3.663288819039249*^9, 3.663288849790557*^9, 3.6632891784684668`*^9, {
+   3.663289252625168*^9, 3.663289302135516*^9}, 3.663289455164287*^9, 
+   3.6633274494000587`*^9}],
+
+Cell[BoxData[
+ RowBox[{"1", "+", 
+  FractionBox["\[ExponentialE]", "2"], "-", 
+  FractionBox[
+   SuperscriptBox["\[ExponentialE]", "2"], "8"], "+", 
+  FractionBox[
+   SuperscriptBox["\[ExponentialE]", "3"], "16"], "-", 
+  FractionBox[
+   RowBox[{"5", " ", 
+    SuperscriptBox["\[ExponentialE]", "4"]}], "128"], "+", 
+  FractionBox[
+   RowBox[{"7", " ", 
+    SuperscriptBox["\[ExponentialE]", "5"]}], "256"], "-", 
+  FractionBox[
+   RowBox[{"21", " ", 
+    SuperscriptBox["\[ExponentialE]", "6"]}], "1024"]}]], "Output",
+ CellChangeTimes->{{3.6632869593902397`*^9, 3.663286984831875*^9}, 
+   3.663287022049193*^9, {3.663287117189311*^9, 3.663287189326715*^9}, {
+   3.66328725139115*^9, 3.6632873106612177`*^9}, {3.6632873631493*^9, 
+   3.663287490239484*^9}, {3.663287710914671*^9, 3.663287725658783*^9}, {
+   3.663287977942464*^9, 3.663288073890896*^9}, {3.663288154159155*^9, 
+   3.663288193746455*^9}, {3.663288279989036*^9, 3.663288300066999*^9}, {
+   3.6632884459053087`*^9, 3.663288562362934*^9}, 3.663288720012026*^9, 
+   3.663288819039249*^9, 3.663288849790557*^9, 3.6632891784684668`*^9, {
+   3.663289252625168*^9, 3.663289302135516*^9}, 3.663289455164287*^9, 
+   3.663327449425014*^9}]
+}, Open  ]]
+},
+WindowSize->{589, 545},
+WindowMargins->{{90, Automatic}, {Automatic, 0}},
+FrontEndVersion->"10.1 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 23, \
+2015)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 6195, 165, 590, "Input"],
+Cell[6778, 189, 1214, 26, 50, "Output"],
+Cell[7995, 217, 1194, 25, 50, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

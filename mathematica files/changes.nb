@@ -1,0 +1,136 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      4198,        127]
+NotebookOptionsPosition[      3805,        107]
+NotebookOutlinePosition[      4159,        123]
+CellTagsIndexPosition[      4116,        120]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"d", " ", "=", " ", "0.25"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"theta", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x0", " ", "=", " ", "theta"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"y0", "=", " ", "theta"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"e", " ", "=", " ", "0.0001"}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"-", "d"}], " ", "*", " ", 
+    RowBox[{
+     RowBox[{"(", "theta", ")"}], " ", "/", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"theta", " ", "*", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "theta"}], ")"}]}], " ", "-", " ", 
+       RowBox[{"2", "d"}]}], ")"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"y1", " ", "=", " ", 
+    RowBox[{"-", "x1"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x", " ", "=", " ", 
+   RowBox[{"x0", " ", "+", " ", 
+    RowBox[{"x1", " ", "*", " ", "e"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"y", " ", "=", " ", 
+    RowBox[{"y0", " ", "+", " ", 
+     RowBox[{"y1", " ", "*", " ", "e"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<change = \>\"", ",", 
+   RowBox[{"PlusMinus", "[", "x1", "]"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<new fixed point = (\>\"", ",", "x", ",", "\"\<,\>\"", ",", "y", ",", 
+   "\"\<)\>\""}], "]"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.654094259368787*^9, 3.65409433204878*^9}, {
+  3.654094711009932*^9, 3.654094944580825*^9}, {3.654095080261449*^9, 
+  3.654095187647297*^9}, {3.65409565946506*^9, 3.654095662792153*^9}, {
+  3.6540956944492073`*^9, 3.65409569507277*^9}, {3.654095869667701*^9, 
+  3.654095878667418*^9}, {3.654096184938109*^9, 3.654096185401434*^9}, {
+  3.654096411156226*^9, 3.654096426530918*^9}, {3.6542726269806023`*^9, 
+  3.654272678806757*^9}, {3.654272745426119*^9, 3.654272747207819*^9}, {
+  3.654272794402899*^9, 3.654272820733137*^9}, {3.6542729138837957`*^9, 
+  3.654272917106761*^9}, {3.654274790518682*^9, 3.654274948575376*^9}, {
+  3.654274980434065*^9, 3.65427514706721*^9}, {3.654275660564584*^9, 
+  3.6542756631006517`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"change = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"\[PlusMinus]", "0.5769230769230769`"}]}],
+  SequenceForm["change = ", 
+   PlusMinus[0.5769230769230769]],
+  Editable->False]], "Print",
+ CellChangeTimes->{
+  3.6542750885726423`*^9, {3.654275123803969*^9, 3.654275147589035*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"new fixed point = (\"\>", "\[InvisibleSpace]", 
+   "0.6000576923076922`", "\[InvisibleSpace]", "\<\",\"\>", 
+   "\[InvisibleSpace]", "0.5999423076923077`", 
+   "\[InvisibleSpace]", "\<\")\"\>"}],
+  SequenceForm[
+  "new fixed point = (", 0.6000576923076922, ",", 0.5999423076923077, ")"],
+  Editable->False]], "Print",
+ CellChangeTimes->{
+  3.6542750885726423`*^9, {3.654275123803969*^9, 3.654275147594482*^9}}]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 623},
+WindowMargins->{{12, Automatic}, {Automatic, 0}},
+FrontEndVersion->"10.1 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 23, \
+2015)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 2383, 57, 267, "Input"],
+Cell[CellGroupData[{
+Cell[2988, 83, 327, 8, 22, "Print"],
+Cell[3318, 93, 459, 10, 22, "Print"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
