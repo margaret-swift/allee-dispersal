@@ -1,7 +1,7 @@
 ############################################################
 # FIGURE REPRODUCTION
 #
-# Swift et al. Allee-dispersal model
+# Allee-dispersal model
 #
 ############################################################
 

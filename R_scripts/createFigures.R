@@ -1,19 +1,14 @@
 ############################################################
-# FIGURE 4 REPRODUCTION
+# FIGURE REPRODUCTION
 #
-# Swift et al. Allee-dispersal model
-#
-# Phase portraits with:
-#   - analytic nullclines
-#   - vector field
-#   - equilibria
-#   - stability classification
+# Allee-dispersal model
 #
 ############################################################
 
 pacman::p_load(rootSolve, deSolve, tidyverse, patchwork, here)
 here::i_am('R_scripts/createFigures.R')
 source('R_scripts/utilities.R')
+
 # fig sizes
 w=10; h=8;
 
